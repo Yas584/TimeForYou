@@ -1,8 +1,8 @@
-# LastMinute
+# TimeForYou
 
-LastMinute er en mobilapplikation udviklet i React Native med Expo.
+TimeForYou er en mobilapplikation udviklet i React Native med Expo.
 
-Appen gør det muligt at finde og booke ledige last-minute tider hos fx frisører, neglesaloner og massører til en reduceret pris. 
+Appen gør det muligt at finde og booke ledige behandlingstider hos frisører, neglesaloner og massører. Serviceudbyderne bestemmer selv, om de vil tilbyde rabat. 
 
 ## Funktioner
 
