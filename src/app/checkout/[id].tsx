@@ -1,10 +1,10 @@
-// Henter tilbudets id fra URL'en og bruges til navigation
+// denne fil viser checkout-siden, hvor brugeren kan indtaste sine oplysninger og bekræfte bookingen af et valgt tilbud.
+// importerer funktioner til navigation og til at hente tilbudets id fra URL'en
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
-// React state til inputfelterne
+// importerer useState til at gemme brugerens input
 import { useState } from 'react';
 
-// React Native-komponenter
 import {
   Pressable,
   ScrollView,
@@ -13,33 +13,33 @@ import {
   View,
 } from 'react-native';
 
-// AsyncStorage bruges til at gemme bookingen
+// importerer AsyncStorage
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// Tilbudsdata
+// importerer vores tilbudsdata
 import { OFFERS } from '../../data/offers';
 
-// Styling til checkout-siden
+
 import styles from '../../styles/checkoutStyles';
 
+
 export default function CheckoutScreen() {
-  // Bruges til navigation
   const router = useRouter();
 
-  // Henter id'et på det tilbud brugeren vil booke
+  // henter id'et på det tilbud brugeren vil booke
   const { id } = useLocalSearchParams<{
     id: string;
   }>();
 
-  // Finder det valgte tilbud
+  // finder det valgte tilbud ud fra id'et
   const offer = OFFERS.find((item) => item.id === id);
 
-  // Gemmer brugerens oplysninger
+  // gemmer brugerens oplysninger fra inputfelterne
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
 
-  // Vises hvis tilbuddet ikke findes
+  // viser en fejlbesked hvis tilbuddet ikke findes
   if (!offer) {
     return (
       <View style={styles.notFoundContainer}>
@@ -50,49 +50,43 @@ export default function CheckoutScreen() {
     );
   }
 
-  // Gemmer bookingen når brugeren trykker på bekræft
+  // gemmer den nye booking, når brugeren trykker på bekræft booking
+  // gemmer virksomheden, behandlingen, tidspunktet, prisen og brugerens oplysninger i AsyncStorage
   const saveBooking = async () => {
-    // Opretter den nye booking
     const newBooking = {
-      // Unikt id til bookingen
       id: Date.now().toString(),
-
-      // Id på tilbuddet
       offerId: offer.id,
 
-      // Information om tilbuddet
       business: offer.business,
       treatment: offer.treatment,
       time: offer.time,
       price: offer.price,
       image: offer.image,
 
-      // Brugerens oplysninger
       name,
       phone,
       email,
     };
 
-    // Henter tidligere bookinger
+    // henter tidligere gemte bookinger fra AsyncStorage
     const existingBookings =
       await AsyncStorage.getItem('bookings');
 
-    // Omdanner dem til et array
+    // omdanner de gemte bookinger til et array
     const bookings = existingBookings
       ? JSON.parse(existingBookings)
       : [];
 
-    // Tilføjer den nye booking
+    // tilføjer den nye booking i array
     bookings.push(newBooking);
 
-    // Gemmer alle bookinger igen
+    // gemmer den opdaterede liste med bookinger
     await AsyncStorage.setItem(
       'bookings',
       JSON.stringify(bookings)
     );
 
-    // Sender brugeren videre til bekræftelsessiden
-    // og sender emailen med
+    // sender brugeren videre til bekræftelsessiden
     router.push({
       pathname: '/confirmation',
       params: {
@@ -103,13 +97,12 @@ export default function CheckoutScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Indholdet kan scrolles */}
+      {/* gør indholdet på siden muligt at scrolle */}
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.contentContainer}
         showsVerticalScrollIndicator={false}
       >
-        {/* Tilbage-knap */}
         <Pressable
           onPress={() => router.back()}
           style={styles.backButton}
@@ -119,7 +112,6 @@ export default function CheckoutScreen() {
           </Text>
         </Pressable>
 
-        {/* Udbyder og behandling */}
         <View style={styles.header}>
           <Text style={styles.business}>
             {offer.business}
@@ -130,7 +122,6 @@ export default function CheckoutScreen() {
           </Text>
         </View>
 
-        {/* Tydelig boks med tidspunkt */}
         <View style={styles.timeCard}>
           <Text style={styles.timeLabel}>
             Tid
@@ -141,13 +132,12 @@ export default function CheckoutScreen() {
           </Text>
         </View>
 
-        {/* Brugerens oplysninger */}
+        {/* inputfelter til brugerens oplysninger */}
         <View style={styles.formCard}>
           <Text style={styles.formTitle}>
             Dine oplysninger
           </Text>
 
-          {/* Navn */}
           <TextInput
             value={name}
             onChangeText={setName}
@@ -156,7 +146,6 @@ export default function CheckoutScreen() {
             style={styles.input}
           />
 
-          {/* Telefonnummer */}
           <TextInput
             value={phone}
             onChangeText={setPhone}
@@ -166,7 +155,6 @@ export default function CheckoutScreen() {
             style={styles.input}
           />
 
-          {/* Email */}
           <TextInput
             value={email}
             onChangeText={setEmail}
@@ -178,7 +166,7 @@ export default function CheckoutScreen() {
           />
         </View>
 
-        {/* Samlet pris */}
+        {/* viser den samlede pris */}
         <View style={styles.totalCard}>
           <Text style={styles.totalLabel}>
             I alt
@@ -190,7 +178,7 @@ export default function CheckoutScreen() {
         </View>
       </ScrollView>
 
-      {/* Fast knap nederst */}
+      {/* knap nederst på siden til at bekræfte bookingen */}
       <View style={styles.bottomBar}>
         <Pressable
           onPress={saveBooking}

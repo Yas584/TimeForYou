@@ -1,7 +1,8 @@
-// Henter tilbudets id fra URL'en og bruges til navigation
+// denne fil viser detaljerne for et valgt tilbud
+// brugeren kan se udbyderen, behandling, tidspunkt, pris og booke tiden
+
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
-// React Native-komponenter
 import {
   Pressable,
   ScrollView,
@@ -9,28 +10,24 @@ import {
   View,
 } from 'react-native';
 
-// Kort og markør
-import MapView, { Marker } from 'react-native-maps';
-
-// Vores tilbudsdata
+// henter vores tilbud
 import { OFFERS } from '../../data/offers';
 
-// Styling til tilbudsdetalje-siden
+// importerer styling
 import styles from '../../styles/offersStyles';
 
 export default function OfferScreen() {
-  // Bruges til navigation
   const router = useRouter();
 
-  // Henter id'et på det tilbud brugeren har trykket på
+  // henter id'et på det tilbud brugeren har trykket på
   const { id } = useLocalSearchParams<{
     id: string;
   }>();
 
-  // Finder det rigtige tilbud i OFFERS
+  // finder det valgte tilbud
   const offer = OFFERS.find((item) => item.id === id);
 
-  // Hvis tilbuddet ikke findes, vises en fejlbesked
+  // hvis tilbuddet ikke findes vises en fejlbesked
   if (!offer) {
     return (
       <View style={styles.notFoundContainer}>
@@ -41,121 +38,29 @@ export default function OfferScreen() {
     );
   }
 
- // Midlertidig lokation til kortet
-const providerLocation = {
-    latitude: 55.6761,
-    longitude: 12.5683,
-  };
-
   return (
     <View style={styles.container}>
-      {/* Indholdet på siden kan scrolles */}
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.contentContainer}
         showsVerticalScrollIndicator={false}
       >
-        {/* Tilbage-knap */}
+        {/* tilbage-knap */}
         <Pressable
           onPress={() => router.back()}
-          style={styles.backButton}
+          style={styles.backButton} 
         >
           <Text style={styles.backButtonText}>
-            Tilbage
+            ‹ Tilbage
           </Text>
         </Pressable>
 
-        {/* Udbydernavn */}
-        <Text style={styles.business}>
-          {offer.business}
-        </Text>
-
-        {/* Klikbar udbyderprofil */}
-        
-        {/* Behandling */}
+        {/* behandling */}
         <Text style={styles.treatment}>
           {offer.treatment}
         </Text>
 
-        {/* Bookinginformation */}
-        <View style={styles.detailsCard}>
-          {/* Tidspunkt */}
-          <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>
-              Tid
-            </Text>
-
-            <Text style={styles.detailValue}>
-              {offer.time}
-            </Text>
-          </View>
-
-          {/* Pris */}
-          <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>
-              Pris
-            </Text>
-
-            <View style={styles.priceRow}>
-              <Text style={styles.oldPrice}>
-                {offer.oldPrice}
-              </Text>
-
-              <Text style={styles.price}>
-                {offer.price}
-              </Text>
-            </View>
-          </View>
-
-          {/* Adresse */}
-          <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>
-              Adresse
-            </Text>
-
-            <Text style={styles.detailValue}>
-              Nørrebrogade 45, 2200 København N
-            </Text>
-          </View>
-        </View>
-
-        {/* Kort information om ydelsen */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>
-            Om behandlingen
-          </Text>
-
-          {/* Viser beskrivelsen fra det valgte tilbud */}
-            <Text style={styles.description}>
-            {offer.description}
-            </Text>
-        </View>
-
-        {/* Kort med udbyderens placering */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>
-            Lokation
-          </Text>
-
-          <View style={styles.mapContainer}>
-            <MapView
-              style={styles.map}
-              initialRegion={{
-                latitude: providerLocation.latitude,
-                longitude: providerLocation.longitude,
-                latitudeDelta: 0.015,
-                longitudeDelta: 0.015,
-              }}
-            >
-              {/* Markør der viser udbyderens placering */}
-              <Marker
-                coordinate={providerLocation}
-                title={offer.business}
-                description="København"
-              />
-            </MapView>
-          </View>
-        </View>
+        {/* udbyderprofil - placeret tydeligt øverst */}
         <Pressable
           onPress={() =>
             router.push({
@@ -166,19 +71,93 @@ const providerLocation = {
             })
           }
           style={({ pressed }) => [
-            styles.providerButton,
+            styles.providerCard,
             pressed && styles.buttonPressed,
           ]}
         >
-          <Text style={styles.providerButtonText}>
-            Se udbyderprofil
+          <View style={styles.providerAvatar}>
+            <Text style={styles.providerAvatarText}>
+              {offer.business.charAt(0)}
+            </Text>
+          </View>
+
+          <View style={styles.providerInfo}>
+            <Text style={styles.providerLabel}>
+              Udbyder
+            </Text>
+
+            <Text style={styles.business}>
+              {offer.business}
+            </Text>
+
+            <Text style={styles.providerRating}>
+              ★ {offer.rating} ({offer.reviews}) · {offer.distance}
+            </Text>
+          </View>
+
+          <Text style={styles.providerArrow}>
+            ›
           </Text>
         </Pressable>
 
+        {/* vigtig information om tilbuddet */}
+        <View style={styles.detailsCard}>
+          <View style={styles.detailBlock}>
+            <Text style={styles.detailLabel}>
+              Tid
+            </Text>
+
+            <Text style={styles.detailValue}>
+              {offer.time}
+            </Text>
+          </View>
+
+          <View style={styles.divider} />
+
+          <View style={styles.detailBlock}>
+            <Text style={styles.detailLabel}>
+              Pris
+            </Text>
+
+            <View style={styles.priceRow}>
+              {offer.oldPrice && (
+                <Text style={styles.oldPrice}>
+                  {offer.oldPrice}
+                </Text>
+              )}
+
+              <Text style={styles.price}>
+                {offer.price}
+              </Text>
+            </View>
+          </View>
+        </View>
+
+        {/* adresse */}
+        <View style={styles.addressCard}>
+          <Text style={styles.addressLabel}>
+            Adresse
+          </Text>
+
+          <Text style={styles.address}>
+            Nørrebrogade 45, 2200 København N
+          </Text>
+        </View>
+
+        {/* information om behandlingen */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>
+            Om behandlingen
+          </Text>
+
+          <Text style={styles.description}>
+            {offer.description}
+          </Text>
+        </View>
       </ScrollView>
 
-      {/* Fast område nederst med booking-knap */}
-    <View style={styles.bottomBar}>
+      {/* fast bookingområde nederst */}
+      <View style={styles.bottomBar}>
         <View>
           <Text style={styles.bottomPriceLabel}>
             Pris
@@ -188,8 +167,7 @@ const providerLocation = {
             {offer.price}
           </Text>
         </View>
-              
-        {/* Sender brugeren videre til checkout */}
+
         <Pressable
           onPress={() =>
             router.push({
@@ -208,9 +186,7 @@ const providerLocation = {
             Book tid
           </Text>
         </Pressable>
-        
       </View>
     </View>
-
   );
 }

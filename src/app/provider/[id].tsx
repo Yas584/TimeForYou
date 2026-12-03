@@ -1,4 +1,6 @@
-// Henter tilbudets id fra URL'en og bruges til navigation
+//fil til udbyderprofilen hvor vi viser udbyderens informationer og aktive tilbud
+
+// henter tilbudets id fra URL'en og bruges til navigation
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
 // React Native-komponenter
@@ -9,28 +11,25 @@ import {
   View,
 } from 'react-native';
 
-// Kort og markør
-import MapView, { Marker } from 'react-native-maps';
-
-// Vores tilbud
+// importerer tilbudsdata
 import { OFFERS } from '../../data/offers';
 
 // Styling til udbyderprofilen
 import styles from '../../styles/providerStyles';
 
 export default function ProviderScreen() {
-  // Bruges til navigation
+  // bruges til navigation
   const router = useRouter();
 
-  // Henter id'et på det tilbud vi kom fra
+  // henter id'et på det tilbud vi kom fra
   const { id } = useLocalSearchParams<{
     id: string;
   }>();
 
-  // Finder det rigtige tilbud
+  // finder det rigtige tilbud
   const offer = OFFERS.find((item) => item.id === id);
 
-  // Hvis tilbuddet ikke findes, vises en fejlbesked
+  // hvis tilbuddet ikke findes vises en fejlbesked
   if (!offer) {
     return (
       <View style={styles.notFoundContainer}>
@@ -41,7 +40,7 @@ export default function ProviderScreen() {
     );
   }
 
-  // Finder alle aktive tilbud fra samme udbyder
+  // finder alle aktive tilbud fra samme udbyder
   const providerOffers = OFFERS.filter(
     (item) => item.business === offer.business
   );
@@ -52,7 +51,7 @@ export default function ProviderScreen() {
       contentContainerStyle={styles.contentContainer}
       showsVerticalScrollIndicator={false}
     >
-      {/* Tilbage-knap */}
+      {/* tilbage-knap */}
       <Pressable
         onPress={() => router.back()}
         style={styles.backButton}
@@ -62,26 +61,22 @@ export default function ProviderScreen() {
         </Text>
       </Pressable>
 
-      {/* Udbyderens profil */}
+      {/* udbyderens profil */}
       <View style={styles.profileSection}>
-        {/* Rund profil med første bogstav */}
         <View style={styles.avatar}>
           <Text style={styles.avatarText}>
             {offer.business.charAt(0)}
           </Text>
         </View>
 
-        {/* Udbyderens navn */}
         <Text style={styles.business}>
           {offer.business}
         </Text>
 
-        {/* Udbyderens kategori */}
         <Text style={styles.category}>
           {offer.category}
         </Text>
 
-        {/* Rating */}
         <View style={styles.ratingRow}>
           <Text style={styles.rating}>
             ★ 4,8
@@ -93,18 +88,17 @@ export default function ProviderScreen() {
         </View>
       </View>
 
-      {/* Kort beskrivelse af udbyderen */}
+      {/* kort beskrivelse */}
       <Text style={styles.description}>
         Professionel behandling med fokus på kvalitet,
         god service og en tryg oplevelse.
       </Text>
 
-      {/* Adresse under kortet */}
       <Text style={styles.address}>
         København
       </Text>
 
-      {/* Kundeanmeldelser */}
+      {/* kundeanmeldelser */}
       <Text style={styles.sectionTitle}>
         Det siger kunderne
       </Text>
@@ -137,7 +131,7 @@ export default function ProviderScreen() {
         </Text>
       </View>
 
-      {/* Udbyderens aktive tilbud */}
+      {/* aktive tilbud fra samme udbyder */}
       <Text style={styles.sectionTitle}>
         Aktive tilbud
       </Text>
@@ -145,8 +139,6 @@ export default function ProviderScreen() {
       {providerOffers.map((item) => (
         <Pressable
           key={item.id}
-
-          // Åbner checkout-siden for det valgte tilbud
           onPress={() =>
             router.push({
               pathname: '/checkout/[id]',
@@ -155,13 +147,11 @@ export default function ProviderScreen() {
               },
             })
           }
-
           style={({ pressed }) => [
             styles.offerCard,
             pressed && styles.offerCardPressed,
           ]}
         >
-          {/* Behandling */}
           <View>
             <Text style={styles.offerTreatment}>
               {item.treatment}
@@ -172,7 +162,6 @@ export default function ProviderScreen() {
             </Text>
           </View>
 
-          {/* Pris */}
           <Text style={styles.offerPrice}>
             {item.price}
           </Text>

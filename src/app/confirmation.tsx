@@ -1,18 +1,15 @@
-// Bruges til at hente emailen fra checkout-siden
-// og til at navigere videre i appen
+//bruges til at hente emailen fra checkout-siden og til at navigere videre i appen
 import {
     useLocalSearchParams,
     useRouter,
   } from 'expo-router';
   
-  // React Native-komponenter
   import {
     Pressable,
     Text,
     View,
   } from 'react-native';
   
-  // Styling til bekræftelsessiden
   import styles from '../styles/confirmationStyles';
   
   export default function ConfirmationScreen() {
@@ -28,8 +25,8 @@ import {
       <View style={styles.container}>
         {/* Samler indholdet på siden */}
         <View style={styles.content}>
-  
-          {/* Checkmark */}
+            
+            {/* Viser et ikon med et flueben */}
           <View style={styles.iconCircle}>
             <Text style={styles.iconText}>
               ✓

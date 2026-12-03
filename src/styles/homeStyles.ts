@@ -3,29 +3,28 @@ import { StyleSheet } from 'react-native';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F7F9F8',
   },
 
   contentContainer: {
     paddingTop: 24,
-    paddingBottom: 34,
+    paddingBottom: 40,
   },
 
-  locationBlock: {
+  searchContainer: {
     paddingHorizontal: 20,
-    paddingBottom: 16,
+    marginBottom: 16,
   },
 
-  locationLabel: {
+  searchInput: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 13,
     fontSize: 14,
-    fontWeight: '600',
-    color: '#1E2C2A',
-    marginBottom: 2,
-  },
-
-  locationText: {
-    fontSize: 12,
-    color: '#8A9291',
+    color: '#1D2C29',
+    borderWidth: 1,
+    borderColor: '#E7ECEA',
   },
 
   categoryRow: {
@@ -37,103 +36,110 @@ const styles = StyleSheet.create({
   categoryChip: {
     backgroundColor: '#F2F4F3',
     borderRadius: 20,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     paddingVertical: 8,
   },
 
+  activeCategoryChip: {
+    backgroundColor: '#15776D',
+  },
+
   categoryText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '600',
     color: '#263330',
   },
 
+  activeCategoryText: {
+    color: '#FFFFFF',
+  },
+
+  section: {
+    paddingHorizontal: 20,
+    marginBottom: 26,
+  },
+
   sectionTitle: {
     fontSize: 18,
-    fontWeight: '600',
+    fontWeight: '700',
     color: '#1D2C29',
-    paddingHorizontal: 20,
     marginBottom: 12,
   },
 
-  horizontalList: {
-    paddingHorizontal: 20,
-    gap: 12,
-    paddingBottom: 26,
-  },
-
   offerCard: {
-    width: 350,
+    flexDirection: 'row',
     backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    overflow: 'hidden',
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#EBEFED',
-
-    shadowColor: '#000',
-    shadowOpacity: 0.035,
-    shadowRadius: 6,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-
-    elevation: 1,
+    borderColor: '#E7ECEA',
+    marginBottom: 12,
+    overflow: 'hidden',
   },
 
   cardPressed: {
-    opacity: 0.86,
+    opacity: 0.85,
   },
 
   offerImage: {
-    width: '100%',
-    height: 130,
+    width: 105,
+    height: 115,
   },
 
   offerContent: {
+    flex: 1,
     paddingHorizontal: 12,
-    paddingTop: 7,
-    paddingBottom: 6,
+    paddingVertical: 10,
   },
 
   business: {
     fontSize: 14,
     fontWeight: '700',
     color: '#1D2C29',
-    marginBottom: 1,
+    marginBottom: 2,
   },
-  
+
   treatment: {
     fontSize: 12,
     color: '#4D5A57',
-    marginBottom: 2,
+    marginBottom: 6,
   },
-  
+
+  rating: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#15776D',
+    marginBottom: 5,
+  },
+
   time: {
     fontSize: 11,
     color: '#7C8583',
-    marginBottom: 5,
+    marginBottom: 8,
   },
-  
+
   priceRow: {
     flexDirection: 'row',
-    justifyContent: 'flex-end',
     alignItems: 'center',
     gap: 6,
-    borderTopWidth: 1,
-    borderTopColor: '#EEF1F0',
-    paddingTop: 5,
   },
 
   oldPrice: {
-    fontSize: 12,
+    fontSize: 11,
     color: '#A0A6A4',
     textDecorationLine: 'line-through',
   },
 
   price: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: '700',
     color: '#15776D',
+  },
+
+  noResults: {
+    textAlign: 'center',
+    marginTop: 30,
+    fontSize: 14,
+    color: '#8A9291',
   },
 });
 

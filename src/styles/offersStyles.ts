@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F7F9F8',
   },
 
   scroll: {
@@ -12,15 +12,15 @@ const styles = StyleSheet.create({
 
   contentContainer: {
     paddingHorizontal: 20,
-    paddingTop: 24,
-    paddingBottom: 130,
+    paddingTop: 20,
+    paddingBottom: 120,
   },
 
   notFoundContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F7F9F8',
   },
 
   notFoundText: {
@@ -31,88 +31,142 @@ const styles = StyleSheet.create({
   backButton: {
     alignSelf: 'flex-start',
     marginBottom: 20,
-    paddingVertical: 4,
   },
 
   backButtonText: {
-    fontSize: 15,
-    fontWeight: '600',
-    color: '#15776D',
-  },
-
-  business: {
-    fontSize: 22,
-    fontWeight: '600',
-    color: '#1D2C29',
-    marginBottom: 4,
-  },
-
-  treatment: {
-    fontSize: 15,
-    color: '#4D5A57',
-    marginBottom: 10,
-  },
-
-  ratingRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginBottom: 22,
-  },
-
-  rating: {
     fontSize: 14,
     fontWeight: '600',
     color: '#15776D',
   },
 
-  ratingText: {
-    fontSize: 12,
+  treatment: {
+    fontSize: 25,
+    fontWeight: '700',
+    color: '#1D2C29',
+    marginBottom: 18,
+  },
+
+  providerCard: {
+    backgroundColor: '#EEF6F4',
+    borderRadius: 16,
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 18,
+  },
+
+  providerAvatar: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: '#E4F1EF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+
+  providerAvatarText: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#15776D',
+  },
+
+  providerInfo: {
+    flex: 1,
+  },
+
+  providerLabel: {
+    fontSize: 10,
     color: '#8A9291',
+    marginBottom: 2,
+  },
+
+  business: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#1D2C29',
+    marginBottom: 3,
+  },
+
+  providerRating: {
+    fontSize: 11,
+    color: '#15776D',
+    fontWeight: '600',
+  },
+
+  providerArrow: {
+    fontSize: 28,
+    color: '#A0A6A4',
   },
 
   detailsCard: {
-    backgroundColor: '#F7F8F7',
-    borderRadius: 14,
-    paddingHorizontal: 14,
-    paddingVertical: 6,
-    marginBottom: 24,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    flexDirection: 'row',
+    paddingVertical: 16,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: '#E7ECEA',
   },
 
-  detailRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+  detailBlock: {
+    flex: 1,
     alignItems: 'center',
-    paddingVertical: 12,
+  },
+
+  divider: {
+    width: 1,
+    backgroundColor: '#E7ECEA',
   },
 
   detailLabel: {
-    fontSize: 13,
+    fontSize: 11,
     color: '#8A9291',
+    marginBottom: 5,
   },
 
   detailValue: {
-    fontSize: 13,
+    fontSize: 14,
+    fontWeight: '600',
     color: '#1D2C29',
-    textAlign: 'right',
   },
 
   priceRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 6,
   },
 
   oldPrice: {
-    fontSize: 12,
+    fontSize: 11,
     color: '#A0A6A4',
     textDecorationLine: 'line-through',
   },
 
   price: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
+    fontWeight: '700',
     color: '#15776D',
+  },
+
+  addressCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 26,
+    borderWidth: 1,
+    borderColor: '#E7ECEA',
+  },
+
+  addressLabel: {
+    fontSize: 11,
+    color: '#8A9291',
+    marginBottom: 4,
+  },
+
+  address: {
+    fontSize: 13,
+    color: '#1D2C29',
   },
 
   section: {
@@ -120,41 +174,16 @@ const styles = StyleSheet.create({
   },
 
   sectionTitle: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 17,
+    fontWeight: '700',
     color: '#1D2C29',
-    marginBottom: 10,
+    marginBottom: 8,
   },
 
   description: {
     fontSize: 13,
     lineHeight: 20,
     color: '#4D5A57',
-  },
-
-  mapContainer: {
-    height: 180,
-    borderRadius: 14,
-    overflow: 'hidden',
-  },
-
-  map: {
-    width: '100%',
-    height: '100%',
-  },
-
-  providerButton: {
-    backgroundColor: '#F2F4F3',
-    borderRadius: 12,
-    paddingVertical: 13,
-    alignItems: 'center',
-    marginBottom: 10,
-  },
-
-  providerButtonText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: '#1D2C29',
   },
 
   bottomBar: {
@@ -164,7 +193,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderTopColor: '#EEF1F0',
+    borderTopColor: '#E7ECEA',
     paddingHorizontal: 20,
     paddingTop: 12,
     paddingBottom: 22,
@@ -180,21 +209,21 @@ const styles = StyleSheet.create({
   },
 
   bottomPrice: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 19,
+    fontWeight: '700',
     color: '#1D2C29',
   },
 
   bookButton: {
     backgroundColor: '#15776D',
-    borderRadius: 22,
-    paddingHorizontal: 38,
+    borderRadius: 24,
+    paddingHorizontal: 42,
     paddingVertical: 14,
   },
 
   bookButtonText: {
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: '700',
     color: '#FFFFFF',
   },
 
